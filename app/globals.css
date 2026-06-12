@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Design System: Argentina Remo ─── */
+/* Deep ocean blue, turquoise, emerald, sandstone palette */
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter Fallback', sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display Fallback', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: var(--font-playfair), 'Playfair Display Fallback', serif;
+
+  --color-background:         #060d16;
+  --color-foreground:         #e2d9c8;
+  --color-card:               #0b1827;
+  --color-card-foreground:    #e2d9c8;
+  --color-popover:            #0b1827;
+  --color-popover-foreground: #e2d9c8;
+  --color-primary:            #00c9b1;
+  --color-primary-foreground: #060d16;
+  --color-secondary:          #0f2a3f;
+  --color-secondary-foreground: #e2d9c8;
+  --color-muted:              #0f2033;
+  --color-muted-foreground:   #7a8fa8;
+  --color-accent:             #1faa7c;
+  --color-accent-foreground:  #060d16;
+  --color-destructive:        #e05050;
+  --color-destructive-foreground: #e2d9c8;
+  --color-border:             #162a40;
+  --color-input:              #0f2033;
+  --color-ring:               #00c9b1;
+  --color-sand:               #c4a96c;
+  --color-sand-light:         #e2d0a0;
+  --color-ocean-deep:         #010810;
+  --color-turquoise:          #00c9b1;
+  --color-emerald:            #1faa7c;
+  --color-surface:            #0b1827;
+  --color-surface-2:          #0f2033;
+  --radius: 0.2rem;
+
+  --color-sidebar-ring: var(--ring);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-accent-foreground: var(--accent-foreground);
+  --color-sidebar-accent: var(--accent);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar: var(--card);
+  --color-chart-5: var(--primary);
+  --color-chart-4: var(--accent);
+  --color-chart-3: var(--sand);
+  --color-chart-2: var(--secondary);
+  --color-chart-1: var(--muted);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Override the shadcn nova preset's :root variables with higher specificity */
+:root:where(:root) {
+  --background:    #060d16 !important;
+  --foreground:    #e2d9c8 !important;
+  --card:          #0b1827 !important;
+  --card-foreground: #e2d9c8 !important;
+  --popover:       #0b1827 !important;
+  --popover-foreground: #e2d9c8 !important;
+  --primary:       #00c9b1 !important;
+  --primary-foreground: #060d16 !important;
+  --secondary:     #0f2a3f !important;
+  --secondary-foreground: #e2d9c8 !important;
+  --muted:         #0f2033 !important;
+  --muted-foreground: #7a8fa8 !important;
+  --accent:        #1faa7c !important;
+  --accent-foreground: #060d16 !important;
+  --destructive:   #e05050 !important;
+  --border:        #162a40 !important;
+  --input:         #0f2033 !important;
+  --ring:          #00c9b1 !important;
+  --radius:        0.2rem !important;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    background-color: #060d16;
+  }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #060d16; }
+::-webkit-scrollbar-thumb { background: #162a40; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00c9b1; }
+
+/* ─── Selection ─── */
+::selection { background: #00c9b1; color: #060d16; }
+
+/* ─── Text balance ─── */
+h1,h2,h3,h4,h5,h6 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* ─── Animations ─── */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes wave-gentle {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  33%     { transform: translateY(-6px) rotate(0.5deg); }
+  66%     { transform: translateY(3px) rotate(-0.3deg); }
+}
+@keyframes shimmer-water {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes float-up {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0;   }
+}
+
+.animate-ticker       { animation: ticker 36s linear infinite; }
+.animate-wave-gentle  { animation: wave-gentle 6s ease-in-out infinite; }
+.animate-float-up     { animation: float-up 0.9s ease forwards; }
+.animate-fade-in      { animation: fade-in 0.8s ease forwards; }
+.animate-slide-right  { animation: slide-in-right 0.9s ease forwards; }
+
+/* ─── Water shimmer ─── */
+.water-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,201,177,0.07) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-water 5s ease-in-out infinite;
+}
+
+/* ─── Clip paths ─── */
+.clip-diagonal         { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+.clip-diagonal-reverse { clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%); }
+.clip-slant            { clip-path: polygon(0 0, 100% 8%, 100% 100%, 0 92%); }
+
+/* ─── Line SVG animation ─── */
+.draw-line {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: draw-line 2.5s ease forwards;
+}
+
+/* ─── Ripple effect ─── */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,201,177,0.3) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.ripple-btn:hover::after {
+  transform: scale(2.5);
+  opacity: 1;
+}
+
+/* ─── Gradient text ─── */
+.gradient-text {
+  background: linear-gradient(135deg, #00c9b1 0%, #1faa7c 50%, #c4a96c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Section divider wave ─── */
+.wave-divider {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* ─── Grain overlay ─── */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
